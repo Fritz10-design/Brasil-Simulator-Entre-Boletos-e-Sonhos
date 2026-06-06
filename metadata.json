@@ -1,0 +1,6 @@
+{
+  "name": "Brasil Simulator",
+  "description": "A simulation game of choices, finances, and survival in Brazil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
