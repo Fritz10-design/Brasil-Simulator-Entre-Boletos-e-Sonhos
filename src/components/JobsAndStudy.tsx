@@ -130,81 +130,85 @@ export default function JobsAndStudy({ player, onSelectJob, onStudy, onTriggerQu
       </div>
 
       {/* Grid containing job lists */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2.5">
         <span className="text-[10px] font-semibold font-mono text-gray-500 uppercase tracking-wider block">
           OCUPAÇÕES E CORRES DISPONÍVEIS:
         </span>
 
-        {JOBS.map((job) => {
-          const isCurrent = player.profissao === job.nome;
-          const allowed = job.podeContratar(player);
-          
-          return (
-            <div
-              key={job.id}
-              className={`p-3.5 rounded-xl border flex flex-col gap-2.5 transition-all ${
-                isCurrent
-                  ? 'bg-[#2e7d32]/10 border-[#2e7d32] shadow-md shadow-[#2e7d32]/10'
-                  : 'bg-[#0E0E0E] border-[#2A2A2A] hover:border-gray-700'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex gap-2.5">
-                  <span className="text-2xl p-1 bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl flex items-center justify-center shrink-0 w-11 h-11 select-none">
-                    {job.emoji}
-                  </span>
-                  <div>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h5 className="font-bold text-gray-100 text-sm font-sans">{job.nome}</h5>
-                      {isCurrent && (
-                        <span className="px-1.5 py-0.5 bg-[#2e7d32]/20 border border-[#2e7d32]/40 text-emerald-400 font-mono text-[9px] rounded uppercase font-bold">
-                          Atual
-                        </span>
-                      )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-4">
+          {JOBS.map((job) => {
+            const isCurrent = player.profissao === job.nome;
+            const allowed = job.podeContratar(player);
+            
+            return (
+              <div
+                key={job.id}
+                className={`p-3.5 rounded-xl border flex flex-col justify-between gap-2.5 transition-all ${
+                  isCurrent
+                    ? 'bg-[#2e7d32]/10 border-[#2e7d32] shadow-md shadow-[#2e7d32]/10'
+                    : 'bg-[#0E0E0E] border-[#2A2A2A] hover:border-gray-700'
+                }`}
+              >
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex gap-2.5">
+                      <span className="text-2xl p-1 bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl flex items-center justify-center shrink-0 w-11 h-11 select-none">
+                        {job.emoji}
+                      </span>
+                      <div>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <h5 className="font-bold text-gray-100 text-sm font-sans">{job.nome}</h5>
+                          {isCurrent && (
+                            <span className="px-1.5 py-0.5 bg-[#2e7d32]/20 border border-[#2e7d32]/40 text-emerald-400 font-mono text-[9px] rounded uppercase font-bold">
+                              Atual
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-zinc-400 leading-relaxed font-sans mr-2 select-text">{job.descricao}</p>
+                      </div>
                     </div>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-sans mr-2 select-text">{job.descricao}</p>
+
+                    <div className="flex flex-col items-end shrink-0 font-sans">
+                      <span className="text-[10px] text-gray-500 font-mono">Retorno Mensal</span>
+                      <span className="text-sm font-bold font-mono text-emerald-400">
+                        R$ {job.id === 'coach_vendedor' ? 'Variável' : `${job.rendaBase}`}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex flex-col items-end shrink-0 font-sans">
-                  <span className="text-[10px] text-gray-500 font-mono">Retorno Mensal</span>
-                  <span className="text-sm font-bold font-mono text-emerald-400">
-                    R$ {job.id === 'coach_vendedor' ? 'Variável' : `${job.rendaBase}`}
-                  </span>
+                {/* Requirement details footer and job selector button */}
+                <div className="grid grid-cols-2 gap-2 border-t border-[#2A2A2A]/50 pt-2.5 text-[10px] font-mono text-gray-400 mt-auto">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[9px] text-gray-500 uppercase font-semibold">REQUISITO</span>
+                    <span className={allowed ? 'text-gray-300' : 'text-red-400 flex items-center gap-0.5'}>
+                      {!allowed && <AlertCircle className="w-3 h-3 shrink-0" />}
+                      <span>{job.requisitoText}</span>
+                    </span>
+                  </div>
+
+                  <div className="flex justify-end items-center">
+                    {isCurrent ? (
+                      <span className="text-emerald-400 font-bold block py-1">OCUPADO</span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleApplyJob(job)}
+                        className={`px-3 py-1.5 font-bold rounded-lg transition-all text-xs cursor-pointer ${
+                          allowed
+                            ? 'bg-[#1A1A1A] hover:bg-gray-800 hover:text-white border border-[#2A2A2A] text-gray-200'
+                            : 'bg-[#0A0A0A] border border-[#2A2A2A]/40 text-gray-600 cursor-not-allowed'
+                        }`}
+                      >
+                        CANDIDATAR
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-
-              {/* Requirement details footer and job selector button */}
-              <div className="grid grid-cols-2 gap-2 border-t border-[#2A2A2A]/50 pt-2.5 text-[10px] font-mono text-gray-400">
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-[9px] text-gray-500 uppercase font-semibold">REQUISITO</span>
-                  <span className={allowed ? 'text-gray-300' : 'text-red-400 flex items-center gap-0.5'}>
-                    {!allowed && <AlertCircle className="w-3 h-3 shrink-0" />}
-                    <span>{job.requisitoText}</span>
-                  </span>
-                </div>
-
-                <div className="flex justify-end items-center">
-                  {isCurrent ? (
-                    <span className="text-emerald-400 font-bold block py-1">OCUPADO</span>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleApplyJob(job)}
-                      className={`px-3 py-1.5 font-bold rounded-lg transition-all text-xs cursor-pointer ${
-                        allowed
-                          ? 'bg-[#1A1A1A] hover:bg-gray-800 hover:text-white border border-[#2A2A2A] text-gray-200'
-                          : 'bg-[#0A0A0A] border border-[#2A2A2A]/40 text-gray-600 cursor-not-allowed'
-                      }`}
-                    >
-                      CANDIDATAR
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
     </div>

@@ -36,8 +36,8 @@ export default function CreatePlayer({ onStartGame }: CreatePlayerProps) {
   };
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-4 py-8 bg-[#0A0A0A] text-gray-100 font-sans">
-      {/* Phone Screen Simulated Frame - perfect layout boundary */}
-      <div className="w-full max-w-md bg-[#121212] border border-[#2A2A2A] rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col gap-6">
+      {/* Responsive layout boundary cards - fluid and adaptable to mobile/tablet/desktop */}
+      <div className="w-full max-w-md md:max-w-4xl bg-[#121212] border border-[#2A2A2A] rounded-3xl p-5 md:p-8 shadow-2xl relative overflow-hidden flex flex-col gap-6">
         
         {/* Top ambient highlight */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2e7d32] via-yellow-500 to-red-500" />
@@ -48,17 +48,17 @@ export default function CreatePlayer({ onStartGame }: CreatePlayerProps) {
             <Sparkles className="w-3.5 h-3.5 animate-spin" />
             <span>VERSÃO 1.2 BETA JOGÁVEL</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
             Brasil Simulator
           </h1>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs md:text-sm text-gray-400 mt-1">
             Entre boletos e sonhos, qual será o seu destino?
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {/* Character Name Input */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 max-w-md mx-auto w-full">
             <label className="text-xs font-semibold text-gray-300 font-mono flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-gray-500" />
               NOME DO TRABALHADOR(A)
@@ -85,11 +85,11 @@ export default function CreatePlayer({ onStartGame }: CreatePlayerProps) {
 
           {/* Character Social Origin Selection */}
           <div className="flex flex-col gap-3">
-            <label className="text-xs font-semibold text-gray-300 font-mono">
+            <label className="text-xs font-semibold text-center md:text-left text-gray-300 font-mono">
               SELECIONE A SUA CLASSE SOCIAL DE ORIGEM
             </label>
             
-            <div className="flex flex-col gap-2.5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {Object.values(SOCIAL_ORIGINS).map((origin) => {
                 const isSelected = origem === origin.id;
                 return (
@@ -97,9 +97,9 @@ export default function CreatePlayer({ onStartGame }: CreatePlayerProps) {
                     key={origin.id}
                     type="button"
                     onClick={() => handleSelectOrigin(origin.id as SocialOriginId)}
-                    className={`text-left p-3.5 rounded-xl border transition-all duration-200 flex flex-col gap-1.5 relative ${
+                    className={`text-left p-4 rounded-xl border transition-all duration-200 flex flex-col justify-between min-h-[190px] relative ${
                       isSelected
-                        ? 'bg-[#0E0E0E] border-[#2e7d32] shadow-lg shadow-[#2e7d32]/10'
+                        ? 'bg-[#0E0E0E] border-[#2e7d32] shadow-lg shadow-[#2e7d32]/10 scale-[1.01]'
                         : 'bg-[#0E0E0E]/40 border-[#2A2A2A] hover:border-gray-700'
                     }`}
                   >
@@ -110,30 +110,32 @@ export default function CreatePlayer({ onStartGame }: CreatePlayerProps) {
                       </div>
                     )}
 
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">{origin.emoji}</span>
-                      <div>
-                        <span className="text-sm font-bold text-white block">
-                          {origin.nome}
-                        </span>
-                        <span className={`text-[10px] font-mono font-bold uppercase ${
-                          origin.dificuldade === 'Hardcore'
-                            ? 'text-red-500'
-                            : origin.dificuldade === 'Média'
-                            ? 'text-yellow-500'
-                            : 'text-emerald-500'
-                        }`}>
-                          Dificuldade: {origin.dificuldade}
-                        </span>
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">{origin.emoji}</span>
+                        <div>
+                          <span className="text-sm font-bold text-white block">
+                            {origin.nome}
+                          </span>
+                          <span className={`text-[10px] font-mono font-bold uppercase ${
+                            origin.dificuldade === 'Hardcore'
+                              ? 'text-red-500'
+                              : origin.dificuldade === 'Média'
+                              ? 'text-yellow-500'
+                              : 'text-emerald-500'
+                          }`}>
+                            Dificuldade: {origin.dificuldade}
+                          </span>
+                        </div>
                       </div>
+
+                      <p className="text-xs text-gray-400 font-sans leading-relaxed mt-1">
+                        {origin.descricao}
+                      </p>
                     </div>
 
-                    <p className="text-xs text-gray-400 font-sans leading-relaxed">
-                      {origin.descricao}
-                    </p>
-
                     {/* Difficulty and stats preview wrapper */}
-                    <div className="grid grid-cols-3 gap-1.5 mt-1 border-t border-[#2A2A2A]/40 pt-2 text-[10px] text-gray-400 font-mono">
+                    <div className="grid grid-cols-3 gap-1.5 mt-3 border-t border-[#2A2A2A]/40 pt-2 text-[10px] text-gray-400 font-mono">
                       <div className="flex items-center gap-1">
                         <Coins className="w-3 h-3 text-yellow-500 shrink-0" />
                         <span>R$ {origin.dinheiroInicial}</span>
@@ -154,13 +156,13 @@ export default function CreatePlayer({ onStartGame }: CreatePlayerProps) {
           </div>
 
           {/* Disclaimer & Start Button */}
-          <div className="mt-2">
+          <div className="mt-2 max-w-xl mx-auto w-full">
             <p className="text-[10px] text-gray-500 text-center leading-relaxed">
               *Este simulador contém altas doses de ironia, sarcasmo corporativo, inflação abusiva e taxa absurda de cheque especial. Jogue por sua conta e risco mental!
             </p>
             <button
               type="submit"
-              className="w-full mt-4 py-3.5 bg-[#2e7d32] hover:bg-[#388e3c] active:bg-[#1b5e20] text-white font-bold rounded-xl text-sm transition-all focus:outline-none flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#2e7d32]/20"
+              className="w-full mt-4 py-4 bg-[#2e7d32] hover:bg-[#388e3c] active:bg-[#1b5e20] text-white font-bold rounded-xl text-sm transition-all focus:outline-none flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#2e7d32]/20"
             >
               <span>INICIAR VIDA ADULTA (SOFRIMENTO)</span>
               <Sparkles className="w-4 h-4" />

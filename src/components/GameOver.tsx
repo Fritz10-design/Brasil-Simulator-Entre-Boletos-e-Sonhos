@@ -128,166 +128,174 @@ export default function GameOver({ player, finalType, onRestart }: GameOverProps
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen px-4 py-8 bg-[#0A0A0A] text-gray-100 font-sans">
-      <div className={`w-full max-w-md bg-[#121212] border border-[#2A2A2A] border-t-[8px] rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col gap-6 ${details.color}`}>
+      <div className={`w-full max-w-md md:max-w-4xl bg-[#121212] border border-[#2A2A2A] border-t-[8px] rounded-3xl p-5 md:p-8 shadow-2xl relative overflow-hidden flex flex-col gap-6 ${details.color}`}>
         
-        {/* Satirical End Character Card */}
-        <div className="text-center mt-2">
-          <span className="text-5xl block animate-bounce" role="img" aria-label="ending-emoji">
-            {details.emoji}
-          </span>
-          <h2 className={`text-2xl font-black mt-3 uppercase tracking-tight ${details.textColor}`}>
-            {details.title}
-          </h2>
-          <p className="text-xs text-gray-500 font-mono mt-1">
-            REGISTRO GERAL DE SOBREVIVÊNCIA
-          </p>
-        </div>
-
-        {/* Narrative Box */}
-        <div className="p-4 bg-[#0E0E0E]/60 border border-[#2A2A2A] rounded-xl leading-relaxed text-gray-300 text-sm font-sans">
-          {details.text}
-        </div>
-
-        {/* Stats Grid */}
-        <div className="flex flex-col gap-2.5">
-          <span className="text-[10px] font-semibold text-gray-500 font-mono uppercase tracking-wider block">
-            ESTATÍSTICAS DA SUA FICHA:
-          </span>
-          <div className="grid grid-cols-2 gap-2.5">
-            {/* Survival Time */}
-            <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs">
-                <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Meses Sobrevividos</span>
-              </div>
-              <span className="text-white text-base font-bold font-mono">
-                {player.mes} meses
-                <span className="text-[10px] text-gray-500 block font-normal font-sans">
-                  ({Math.floor(player.mes / 12)} anos e {player.mes % 12} meses)
-                </span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          {/* Left panel of the grid */}
+          <div className="flex flex-col gap-5">
+            {/* Satirical End Character Card */}
+            <div className="text-center mt-2">
+              <span className="text-5xl block animate-bounce" role="img" aria-label="ending-emoji">
+                {details.emoji}
               </span>
+              <h2 className={`text-2xl font-black mt-3 uppercase tracking-tight ${details.textColor}`}>
+                {details.title}
+              </h2>
+              <p className="text-xs text-gray-500 font-mono mt-1">
+                REGISTRO GERAL DE SOBREVIVÊNCIA
+              </p>
             </div>
 
-            {/* Final Money */}
-            <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs">
-                <Coins className="w-3.5 h-3.5 text-yellow-500" />
-                <span>Patrimônio Final</span>
-              </div>
-              <span className={`text-base font-bold font-mono ${player.dinheiro >= 0 ? 'text-[#2e7d32]' : 'text-red-500'}`}>
-                R$ {player.dinheiro}
-              </span>
+            {/* Narrative Box */}
+            <div className="p-4 bg-[#0E0E0E]/60 border border-[#2A2A2A] rounded-xl leading-relaxed text-gray-300 text-sm font-sans">
+              {details.text}
             </div>
 
-            {/* Career Track info */}
-            <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs">
-                <Award className="w-3.5 h-3.5 text-rose-500" />
-                <span>Profissão Final</span>
-              </div>
-              <span className="text-white text-xs font-bold truncate">
-                {player.profissao}
-              </span>
-            </div>
-
-            {/* Credit Status Info */}
-            <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 text-gray-400 text-xs">
-                <ShieldAlert className="w-3.5 h-3.5 text-gray-400" />
-                <span>Ficha Financeira</span>
-              </div>
-              <span className={`text-xs font-bold ${player.serasa ? 'text-red-400' : 'text-emerald-400'}`}>
-                {player.serasa ? 'Nome Sujo (SPC/Serasa)' : 'Nome Limpo (Ficha Limpa)'}
-              </span>
-            </div>
+            {/* Action Button */}
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                onRestart();
+              }}
+              className={`w-full py-4 text-white font-bold rounded-xl text-sm transition-all focus:outline-none flex items-center justify-center gap-2 cursor-pointer shadow-lg mt-2 ${details.buttonColor}`}
+            >
+              <RefreshCw className="w-4 h-4 animate-spin-slow" />
+              <span>RECOMEÇAR A SOFRER (VOLTAR À OUTRA CLASSE)</span>
+            </button>
           </div>
-        </div>
 
-        {/* High Score List (Leaderboard) */}
-        <div className="flex flex-col gap-2.5">
-          <div className="flex items-center gap-1.5">
-            <Trophy className="w-4 h-4 text-yellow-500 animate-pulse" />
-            <span className="text-[10px] font-semibold text-gray-500 font-mono uppercase tracking-wider block">
-              RANKING: OS 5 MAIORES REIS DO CORRE:
-            </span>
-          </div>
-          <div className="bg-[#0E0E0E]/80 border border-[#2A2A2A] rounded-xl overflow-hidden divide-y divide-[#2A2A2A]/40 font-mono">
-            {leaderboard.length === 0 ? (
-              <div className="p-4 text-center text-xs text-gray-500 italic font-sans animate-pulse">
-                Nenhum corre registrado ainda. Complete o jogo para ver seu recorde!
-              </div>
-            ) : (
-              leaderboard.map((item, index) => {
-                const originDetail = SOCIAL_ORIGINS[item.origem];
-                const isCurrentRun =
-                  item.nome === player.nome &&
-                  item.origem === player.origem &&
-                  item.patrimonio === player.dinheiro &&
-                  item.meses === player.mes &&
-                  item.profissao === player.profissao &&
-                  item.finalType === finalType;
-
-                return (
-                  <div
-                    key={item.id || index}
-                    className={`p-3 flex items-center justify-between text-xs transition-all ${
-                      isCurrentRun ? 'bg-yellow-500/10 border-l-2 border-l-yellow-500' : ''
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded text-center min-w-[20px] ${
-                        index === 0
-                          ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 font-extrabold'
-                          : index === 1
-                          ? 'bg-gray-300/15 text-gray-300 border border-gray-500/20'
-                          : index === 2
-                          ? 'bg-amber-700/20 text-amber-500 border border-amber-700/20'
-                          : 'bg-[#1A1A1A] border border-[#2A2A2A] text-gray-400'
-                      }`}>
-                        #{index + 1}
-                      </span>
-                      <div className="flex flex-col">
-                        <span className="font-bold text-white flex items-center gap-1.5 font-sans">
-                          {item.nome}
-                          {isCurrentRun && (
-                            <span className="text-[9px] font-mono px-1 py-0.2 bg-yellow-500/15 border border-yellow-500/30 text-yellow-500 rounded uppercase font-bold tracking-tight">
-                              Seu Corre
-                            </span>
-                          )}
-                        </span>
-                        <span className="text-[10px] text-gray-500 flex items-center gap-1 font-sans">
-                          <span>{originDetail?.emoji || '💼'}</span>
-                          <span className="truncate max-w-[120px]">{originDetail?.nome || 'Desconhecida'}</span>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-end">
-                      <span className={`font-black tracking-tight ${item.patrimonio >= 0 ? 'text-[#2e7d32]' : 'text-rose-500'}`}>
-                        R$ {item.patrimonio.toLocaleString('pt-BR')}
-                      </span>
-                      <span className="text-[9px] text-gray-400 font-sans text-right">
-                        {item.meses} {item.meses === 1 ? 'mês' : 'meses'} ({item.finalType === 'vitoria' ? 'Ganhou' : 'Faliu'})
-                      </span>
-                    </div>
+          {/* Right panel of the grid */}
+          <div className="flex flex-col gap-6">
+            {/* Stats Grid */}
+            <div className="flex flex-col gap-2.5">
+              <span className="text-[10px] font-semibold text-gray-500 font-mono uppercase tracking-wider block">
+                ESTATÍSTICAS DA SUA FICHA:
+              </span>
+              <div className="grid grid-cols-2 gap-2.5">
+                {/* Survival Time */}
+                <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-xs">
+                    <Calendar className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Meses Sobrevividos</span>
                   </div>
-                );
-              })
-            )}
+                  <span className="text-white text-base font-bold font-mono">
+                    {player.mes} meses
+                    <span className="text-[10px] text-gray-500 block font-normal font-sans">
+                      ({Math.floor(player.mes / 12)} anos e {player.mes % 12} meses)
+                    </span>
+                  </span>
+                </div>
+
+                {/* Final Money */}
+                <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-xs">
+                    <Coins className="w-3.5 h-3.5 text-yellow-500" />
+                    <span>Patrimônio Final</span>
+                  </div>
+                  <span className={`text-base font-bold font-mono ${player.dinheiro >= 0 ? 'text-[#2e7d32]' : 'text-red-500'}`}>
+                    R$ {player.dinheiro}
+                  </span>
+                </div>
+
+                {/* Career Track info */}
+                <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-xs">
+                    <Award className="w-3.5 h-3.5 text-rose-500" />
+                    <span>Profissão Final</span>
+                  </div>
+                  <span className="text-white text-xs font-bold truncate">
+                    {player.profissao}
+                  </span>
+                </div>
+
+                {/* Credit Status Info */}
+                <div className="bg-[#0E0E0E] border border-[#2A2A2A] p-3 rounded-xl flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-xs">
+                    <ShieldAlert className="w-3.5 h-3.5 text-gray-400" />
+                    <span>Ficha Financeira</span>
+                  </div>
+                  <span className={`text-xs font-bold ${player.serasa ? 'text-red-400' : 'text-emerald-400'}`}>
+                    {player.serasa ? 'Nome Sujo (SPC/Serasa)' : 'Nome Limpo (Ficha Limpa)'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* High Score List (Leaderboard) */}
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center gap-1.5">
+                <Trophy className="w-4 h-4 text-yellow-500 animate-pulse" />
+                <span className="text-[10px] font-semibold text-gray-500 font-mono uppercase tracking-wider block">
+                  RANKING: OS 5 MAIORES REIS DO CORRE:
+                </span>
+              </div>
+              <div className="bg-[#0E0E0E]/80 border border-[#2A2A2A] rounded-xl overflow-hidden divide-y divide-[#2A2A2A]/40 font-mono">
+                {leaderboard.length === 0 ? (
+                  <div className="p-4 text-center text-xs text-gray-500 italic font-sans animate-pulse">
+                    Nenhum corre registrado ainda. Complete o jogo para ver seu recorde!
+                  </div>
+                ) : (
+                  leaderboard.map((item, index) => {
+                    const originDetail = SOCIAL_ORIGINS[item.origem];
+                    const isCurrentRun =
+                      item.nome === player.nome &&
+                      item.origem === player.origem &&
+                      item.patrimonio === player.dinheiro &&
+                      item.meses === player.mes &&
+                      item.profissao === player.profissao &&
+                      item.finalType === finalType;
+
+                    return (
+                      <div
+                        key={item.id || index}
+                        className={`p-3 flex items-center justify-between text-xs transition-all ${
+                          isCurrentRun ? 'bg-yellow-500/10 border-l-2 border-l-yellow-500' : ''
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded text-center min-w-[20px] ${
+                            index === 0
+                              ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 font-extrabold'
+                              : index === 1
+                              ? 'bg-gray-300/15 text-gray-300 border border-gray-500/20'
+                              : index === 2
+                              ? 'bg-amber-700/20 text-amber-500 border border-amber-700/20'
+                              : 'bg-[#1A1A1A] border border-[#2A2A2A] text-gray-400'
+                          }`}>
+                            #{index + 1}
+                          </span>
+                          <div className="flex flex-col">
+                            <span className="font-bold text-white flex items-center gap-1.5 font-sans">
+                              {item.nome}
+                              {isCurrentRun && (
+                                <span className="text-[9px] font-mono px-1 py-0.2 bg-yellow-500/15 border border-yellow-500/30 text-yellow-500 rounded uppercase font-bold tracking-tight">
+                                  Seu Corre
+                                </span>
+                              )}
+                            </span>
+                            <span className="text-[10px] text-gray-500 flex items-center gap-1 font-sans">
+                              <span>{originDetail?.emoji || '💼'}</span>
+                              <span className="truncate max-w-[120px]">{originDetail?.nome || 'Desconhecida'}</span>
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex flex-col items-end">
+                          <span className={`font-black tracking-tight ${item.patrimonio >= 0 ? 'text-[#2e7d32]' : 'text-rose-500'}`}>
+                            R$ {item.patrimonio.toLocaleString('pt-BR')}
+                          </span>
+                          <span className="text-[9px] text-gray-400 font-sans text-right">
+                            {item.meses} {item.meses === 1 ? 'mês' : 'meses'} ({item.finalType === 'vitoria' ? 'Ganhou' : 'Faliu'})
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Action Button */}
-        <button
-          type="button"
-          onClick={() => {
-            audio.playClick();
-            onRestart();
-          }}
-          className={`w-full py-4 text-white font-bold rounded-xl text-sm transition-all focus:outline-none flex items-center justify-center gap-2 cursor-pointer shadow-lg mt-2 ${details.buttonColor}`}
-        >
-          <RefreshCw className="w-4 h-4 animate-spin-slow" />
-          <span>RECOMEÇAR A SOFRER (VOLTAR À OUTRA CLASSE)</span>
-        </button>
 
       </div>
     </div>

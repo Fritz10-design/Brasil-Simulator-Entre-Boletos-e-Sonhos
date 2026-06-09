@@ -58,7 +58,7 @@ export default function Shop({ player, inflacao, onBuyItem }: ShopProps) {
       </div>
 
       {/* Grid of items */}
-      <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-4">
         {SHOP_ITEMS.map((item) => {
           const custoReal = Math.round(item.custoBase * (1 + inflacao / 100));
           const canAfford = player.dinheiro >= custoReal;
@@ -66,7 +66,7 @@ export default function Shop({ player, inflacao, onBuyItem }: ShopProps) {
           return (
             <div
               key={item.id}
-              className="bg-[#0E0E0E] border border-[#2A2A2A] p-3.5 rounded-xl flex flex-col gap-2.5 hover:border-gray-600 transition-all"
+              className="bg-[#0E0E0E] border border-[#2A2A2A] p-3.5 rounded-xl flex flex-col justify-between gap-2.5 hover:border-gray-600 transition-all"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex gap-2.5">
@@ -90,8 +90,8 @@ export default function Shop({ player, inflacao, onBuyItem }: ShopProps) {
               </div>
 
               {/* Badges indicating bonuses */}
-              <div className="flex items-center justify-between gap-2 border-t border-[#2A2A2A]/50 pt-2 text-[10px] font-mono">
-                <span className="text-cyan-400 font-semibold">
+              <div className="flex items-center justify-between gap-2 border-t border-[#2A2A2A]/50 pt-2 text-[10px] font-mono mt-auto">
+                <span className="text-cyan-400 font-semibold text-[10px]">
                   ⚡ {item.efeitoText}
                 </span>
 
@@ -99,7 +99,7 @@ export default function Shop({ player, inflacao, onBuyItem }: ShopProps) {
                   type="button"
                   onClick={() => handleBuy(item)}
                   disabled={!canAfford}
-                  className={`px-3 py-1.5 font-bold rounded-lg transition-all text-xs cursor-pointer ${
+                  className={`px-3 py-1.5 font-bold rounded-lg transition-all text-xs cursor-pointer shrink-0 ${
                     canAfford
                       ? 'bg-[#2e7d32] hover:bg-[#388e3c] text-white'
                       : 'bg-[#1A1A1A] text-gray-500 cursor-not-allowed border border-[#2A2A2A]/80'
